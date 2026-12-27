@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.cachyos.worldtopmusic</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>WorldTopMusic</name>
+  <summary>Real-time global music charts across 29 countries and 17 streaming services</summary>
+  <summary xml:lang="es">Rankings globales de música en vivo en 29 países y 17 plataformas de streaming</summary>
+
+  <description>
+    <p>
+      WorldTopMusic for CachyOS Linux is a native GTK4, Libadwaita, and GStreamer application
+      to explore live music charts across 29 countries, 6 regions, and 10 chart categories,
+      with built-in 30-second audio previews and 1-click playback across 17 free and paid streaming services.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">org.cachyos.worldtopmusic.desktop</launchable>
+  <url type="homepage">https://github.com/ormayjcapote/WorldTopMusic</url>
+  <url type="donation">https://www.paypal.com/donate/?business=ormayjcapote%40gmail.com&amp;currency_code=USD</url>
+
+  <developer id="io.github.ormayjcapote">
+    <name>Ormay Capote</name>
+  </developer>
+
+  <content_rating type="oars-1.1" />
+</component>

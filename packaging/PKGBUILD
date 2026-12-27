@@ -1,0 +1,49 @@
+# Maintainer: Ormay Capote <ormayjcapote@gmail.com>
+pkgname=worldtopmusic-linux
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Native GTK4/Libadwaita global Top Music charts explorer (29 countries, 10 charts, 17 streaming services, 30s GStreamer previews)"
+arch=('any')
+url="https://github.com/ormayjcapote/WorldTopMusic"
+license=('MIT')
+depends=(
+  'gst-plugins-base'
+  'gst-plugins-good'
+  'gstreamer'
+  'gtk4'
+  'hicolor-icon-theme'
+  'libadwaita'
+  'python'
+  'python-cairo'
+  'python-gobject'
+)
+source=()
+
+package() {
+  local srcdir_root="${startdir}/.."
+
+  install -dm755 "${pkgdir}/usr/lib/${pkgname}"
+  cp -r --no-preserve=ownership "${srcdir_root}/worldtopmusic" "${pkgdir}/usr/lib/${pkgname}/"
+  cp -r --no-preserve=ownership "${srcdir_root}/assets" "${pkgdir}/usr/lib/${pkgname}/"
+  python -m compileall -q -f -d "/usr/lib/${pkgname}/worldtopmusic" "${pkgdir}/usr/lib/${pkgname}/worldtopmusic"
+
+  install -Dm644 "${srcdir_root}/packaging/org.cachyos.worldtopmusic.desktop" \
+    "${pkgdir}/usr/share/applications/org.cachyos.worldtopmusic.desktop"
+  install -Dm644 "${srcdir_root}/packaging/org.cachyos.worldtopmusic.metainfo.xml" \
+    "${pkgdir}/usr/share/metainfo/org.cachyos.worldtopmusic.metainfo.xml"
+
+  install -dm755 "${pkgdir}/usr/bin"
+  cat > "${pkgdir}/usr/bin/${pkgname}" << 'EOF'
+#!/usr/bin/env bash
+export PYTHONPATH="/usr/lib/worldtopmusic-linux:${PYTHONPATH:-}"
+exec /usr/bin/python3 -m worldtopmusic "$@"
+EOF
+  chmod 755 "${pkgdir}/usr/bin/${pkgname}"
+
+  for sz in 32 48 64 128 256 512; do
+    install -Dm644 "${srcdir_root}/assets/icons/org.cachyos.worldtopmusic-${sz}.png" \
+      "${pkgdir}/usr/share/icons/hicolor/${sz}x${sz}/apps/org.cachyos.worldtopmusic.png"
+  done
+
+  install -Dm644 "${srcdir_root}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=WorldTopMusic
+GenericName=Global Music Charts
+GenericName[es]=Rankings Musicales Globales
+Comment=Explore real-time global Top Music charts across 29 countries and 17 streaming services
+Comment[es]=Explora rankings globales de música en vivo en 29 países y 17 servicios de streaming
+Exec=worldtopmusic-linux
+Icon=org.cachyos.worldtopmusic
+Terminal=false
+Categories=AudioVideo;Audio;Music;GTK;
+Keywords=music;musica;charts;top;spotify;youtube;apple music;cachyos;streaming;
+StartupNotify=true
+StartupWMClass=org.cachyos.worldtopmusic
